@@ -1,0 +1,115 @@
+name: Runner Cost Report
+description: What GitHub Actions costs you, what the proposed self-hosted runner fee would add, and where to save. No server, no data leaves the runner.
+author: Piotr Skwarna
+branding:
+  icon: dollar-sign
+  color: blue
+
+inputs:
+  github-token:
+    description: >-
+      Token used to read workflow runs. The default GITHUB_TOKEN covers the current repository
+      (needs "actions: read" and "contents: read"). To scan an organization, pass a GitHub App
+      or fine-grained token with Actions and Contents read access to its repositories.
+    default: ${{ github.token }}
+  repositories:
+    description: Repositories to scan as owner/name, comma or newline separated. Defaults to the current repository.
+    default: ''
+  organization:
+    description: Scan every repository of this organization or user instead of a fixed list.
+    default: ''
+  exclude-repositories:
+    description: Repository names or patterns to skip, for example "docs-*, sandbox". Applies to organization scans.
+    default: ''
+  include-archived:
+    description: Include archived repositories in organization scans.
+    default: 'false'
+  include-forks:
+    description: Include forks in organization scans.
+    default: 'false'
+  days:
+    description: Number of days to analyze, 1 to 90. Monthly figures are scaled to 30 days.
+    default: '30'
+  plan:
+    description: Your GitHub plan, used for included minutes. One of none, free, pro, team, enterprise. "none" reports list prices only.
+    default: none
+  included-minutes:
+    description: Override the included minutes per month, for example after a custom agreement.
+    default: ''
+  self-hosted-fee:
+    description: Per-minute fee for self-hosted runners in private repositories used by the scenario. GitHub proposed 0.002 USD.
+    default: '0.002'
+  self-hosted-monthly-cost:
+    description: What your self-hosted runner machines cost per month in USD. Enables the self-hosted versus GitHub-hosted comparison.
+    default: ''
+  runner-map:
+    description: >-
+      Map custom runs-on labels to a runner type, one "label: type" per line. Types are the SKU ids
+      listed in the README (for example linux_8 or windows_16_arm) or "self-hosted".
+    default: ''
+  max-runs:
+    description: Stop after this many workflow runs to stay within API rate limits. The report says when it was cut short.
+    default: '3000'
+  job-summary:
+    description: Write the report to the job summary.
+    default: 'true'
+  artifact-name:
+    description: Upload the HTML, Markdown, JSON, CSV and badge files as a workflow artifact with this name. Empty to skip.
+    default: runner-cost-report
+  artifact-retention-days:
+    description: Days to keep the artifact. Defaults to the repository setting.
+    default: ''
+  output-dir:
+    description: Directory for the report files. Defaults to a folder in RUNNER_TEMP.
+    default: ''
+  issue:
+    description: Create or update one tracking issue with the report (needs "issues: write").
+    default: 'false'
+  issue-title:
+    description: Title of the tracking issue.
+    default: Runner Cost Report
+  issue-repository:
+    description: Repository for the tracking issue. Defaults to the current repository.
+    default: ''
+  budget:
+    description: Monthly budget in USD for hosted runners plus the fee scenario. Exceeding it adds a warning.
+    default: ''
+  fail-on-budget:
+    description: Fail the step instead of warning when the budget is exceeded.
+    default: 'false'
+
+outputs:
+  monthly-cost:
+    description: GitHub-hosted runner cost per month at list price, in USD.
+  monthly-net-cost:
+    description: Monthly cost after the plan's included minutes, in USD.
+  monthly-fee:
+    description: Monthly self-hosted fee under the scenario, in USD.
+  annual-fee:
+    description: Yearly self-hosted fee under the scenario, in USD.
+  monthly-savings:
+    description: Monthly savings identified by the optimization checks, in USD.
+  monthly-minutes:
+    description: Billable minutes per month across all runner types.
+  self-hosted-minutes:
+    description: Self-hosted minutes per month.
+  findings:
+    description: Number of optimization findings.
+  report-dir:
+    description: Directory with all report files.
+  html-file:
+    description: Path to the HTML report.
+  json-file:
+    description: Path to the JSON report.
+  csv-file:
+    description: Path to the per-job CSV.
+  badge-file:
+    description: Path to the SVG badge.
+  artifact-url:
+    description: Link to the uploaded artifact.
+  issue-url:
+    description: Link to the tracking issue.
+
+runs:
+  using: node24
+  main: dist/index.cjs

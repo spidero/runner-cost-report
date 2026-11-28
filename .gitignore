@@ -1,0 +1,6 @@
+node_modules/
+coverage/
+demo/
+out/
+*.log
+.env

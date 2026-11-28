@@ -1,0 +1,54 @@
+name: Test
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Check that dist/ matches the source
+        run: |
+          npm run build
+          git diff --exit-code --stat -- dist/ || { echo "::error::dist/ is out of date. Run npm run build and commit the result."; exit 1; }
+
+  action:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run the action on this repository
+        id: report
+        uses: ./
+        with:
+          days: 30
+      - name: Check outputs
+        env:
+          COST: ${{ steps.report.outputs.monthly-cost }}
+          HTML: ${{ steps.report.outputs.html-file }}
+        run: |
+          echo "Monthly cost: $COST"
+          test -s "$HTML"
