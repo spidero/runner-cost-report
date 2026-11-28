@@ -1,6 +1,6 @@
 # Runner Cost Report
 
-[![Test](https://github.com/spidero/github-cost-report/actions/workflows/test.yml/badge.svg)](https://github.com/spidero/github-cost-report/actions/workflows/test.yml)
+[![Test](https://github.com/spidero/runner-cost-report/actions/workflows/test.yml/badge.svg)](https://github.com/spidero/runner-cost-report/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Know what GitHub Actions costs you, what the proposed self-hosted runner fee would add, and where to save.
@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: spidero/github-cost-report@v1
+      - uses: spidero/runner-cost-report@v1
         with:
           plan: team
 ```
@@ -98,7 +98,7 @@ read access to **Actions**, **Contents** and **Metadata** on the repositories yo
           app-id: ${{ vars.COST_REPORT_APP_ID }}
           private-key: ${{ secrets.COST_REPORT_APP_KEY }}
           owner: ${{ github.repository_owner }}
-      - uses: spidero/github-cost-report@v1
+      - uses: spidero/runner-cost-report@v1
         with:
           github-token: ${{ steps.app.outputs.token }}
           organization: ${{ github.repository_owner }}
@@ -144,7 +144,7 @@ With `issue: true` the job also needs `issues: write`.
 `artifact-url`, `issue-url`.
 
 ```yaml
-      - uses: spidero/github-cost-report@v1
+      - uses: spidero/runner-cost-report@v1
         id: cost
       - if: fromJSON(steps.cost.outputs.monthly-fee) > 100
         run: echo "::notice::The self-hosted fee would cost ${{ steps.cost.outputs.annual-fee }} USD a year"
