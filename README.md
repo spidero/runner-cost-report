@@ -197,6 +197,17 @@ node dist/cli.cjs --org my-org --days 14
 node dist/cli.cjs --demo                            # sample data
 ```
 
+## Support
+
+Runner Cost Report is free and open source. If it helped you cut your CI bill or prepare for the
+self-hosted runner fee, you can support its development:
+
+- [GitHub Sponsors](https://github.com/sponsors/spidero)
+- [PayPal](https://paypal.me/spidero)
+
+Support is a voluntary donation and does not buy features or priority. Bug reports and ideas are just
+as welcome in [issues](https://github.com/spidero/runner-cost-report/issues).
+
 ## License
 
 [MIT](LICENSE). The HTML report embeds Source Serif 4, IBM Plex Sans and IBM Plex Mono under the
