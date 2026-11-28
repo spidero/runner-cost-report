@@ -1,0 +1,14 @@
+name: Feature request
+description: A new check, runner type or report option
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What you want to find out or save
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How the report could show it

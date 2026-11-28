@@ -1,0 +1,25 @@
+name: Bug report
+description: Something is calculated wrong or the action fails
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Include the step log or the relevant part of the report. Remove anything private.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow configuration
+      render: yaml
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: v1.0.0
