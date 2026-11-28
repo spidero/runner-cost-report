@@ -3,7 +3,7 @@
 import { PROPOSED_SELF_HOSTED_FEE, SKUS } from './rates.js';
 import type { Plan, Settings } from './types.js';
 
-export const VERSION = '0.1.0';
+export const VERSION = '1.0.0';
 
 const PLANS: Plan[] = ['free', 'pro', 'team', 'enterprise', 'none'];
 

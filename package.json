@@ -1,6 +1,6 @@
 {
   "name": "runner-cost-report",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Know what GitHub Actions really costs you, what the self-hosted runner fee would add, and how to spend less.",
   "main": "dist/index.cjs",
   "scripts": {

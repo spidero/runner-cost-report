@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.0 - unreleased
+## 1.0.0 - 2026-11-28
+
+First release.
 
 - Cost per runner type, repository and workflow, priced per job the way GitHub bills it.
 - Self-hosted runner fee scenario with plan allowance variant and own-machine comparison.

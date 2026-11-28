@@ -8638,7 +8638,7 @@ var PLAN_NAMES = {
 };
 
 // src/settings.ts
-var VERSION = "0.1.0";
+var VERSION = "1.0.0";
 var PLANS = ["free", "pro", "team", "enterprise", "none"];
 var InputError = class extends Error {
 };

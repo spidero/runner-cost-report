@@ -1,5 +1,5 @@
 name: Runner Cost Report
-description: What GitHub Actions costs you, what the proposed self-hosted runner fee would add, and where to save. No server, no data leaves the runner.
+description: GitHub Actions cost per runner, repository and workflow, the self-hosted fee scenario, and savings with fixes.
 author: Piotr Skwarna
 branding:
   icon: dollar-sign
