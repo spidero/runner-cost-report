@@ -1,6 +1,7 @@
 # Runner Cost Report
 
 [![Test](https://github.com/spidero/runner-cost-report/actions/workflows/test.yml/badge.svg)](https://github.com/spidero/runner-cost-report/actions/workflows/test.yml)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Runner%20Cost%20Report-blue?logo=github)](https://github.com/marketplace/actions/runner-cost-report)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Know what GitHub Actions costs you, what the proposed self-hosted runner fee would add, and where to save.
