@@ -187,3 +187,18 @@ describe('helpers', () => {
     for (const s of Object.values(SKUS)) expect(s.perMinute).toBeGreaterThan(0);
   });
 });
+
+describe('action.yml', () => {
+  it('is valid YAML with a description for every input and output', async () => {
+    const { parse } = await import('yaml');
+    const action = parse(readFileSync('action.yml', 'utf8'), { strict: true }) as {
+      runs: { using: string; main: string };
+      inputs: Record<string, { description?: string }>;
+      outputs: Record<string, { description?: string }>;
+    };
+    expect(action.runs).toEqual({ using: 'node24', main: 'dist/index.cjs' });
+    for (const [name, def] of [...Object.entries(action.inputs), ...Object.entries(action.outputs)]) {
+      expect(def.description, name).toBeTruthy();
+    }
+  });
+});

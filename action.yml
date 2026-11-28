@@ -63,7 +63,7 @@ inputs:
     description: Directory for the report files. Defaults to a folder in RUNNER_TEMP.
     default: ''
   issue:
-    description: Create or update one tracking issue with the report (needs "issues: write").
+    description: Create or update one tracking issue with the report. Needs the issues write permission.
     default: 'false'
   issue-title:
     description: Title of the tracking issue.
